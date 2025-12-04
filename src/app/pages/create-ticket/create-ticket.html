@@ -1,0 +1,45 @@
+<mat-card class="ticket-card">
+  <h2>Create New Ticket</h2>
+
+  <form (ngSubmit)="submitTicket()">
+    <!-- Customer Info -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Customer Name</mat-label>
+      <input matInput [(ngModel)]="ticketForm.customer_name" name="customer_name" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Customer Email</mat-label>
+      <input matInput type="email" [(ngModel)]="ticketForm.customer_email" name="customer_email" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Customer Phone</mat-label>
+      <input matInput [(ngModel)]="ticketForm.customer_phone" name="customer_phone" required>
+    </mat-form-field>
+
+    <!-- Ticket Info -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput [(ngModel)]="ticketForm.title" name="title" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput [(ngModel)]="ticketForm.description" name="description" required></textarea>
+    </mat-form-field>
+
+    <!-- Assignee -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Assignee</mat-label>
+      <mat-select [(ngModel)]="ticketForm.assignee" name="assignees">
+        <mat-option *ngFor="let assignee of assignees" [value]="assignee.id">
+          {{ assignee.username }}
+        </mat-option>
+        <mat-option value="others">Others</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="full-width">Create Ticket</button>
+  </form>
+</mat-card>

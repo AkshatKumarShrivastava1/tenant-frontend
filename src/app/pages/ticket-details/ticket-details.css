@@ -1,0 +1,32 @@
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.ticket-card {
+  padding: 25px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 10px;
+  font-size: 22px;
+}
+
+h3 {
+  margin-top: 20px;
+  color: #3f51b5;
+}
+
+mat-card-content p {
+  margin: 5px 0;
+}
+
+button {
+  margin-right: 15px;
+  margin-top: 20px;
+}

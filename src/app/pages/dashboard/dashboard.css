@@ -1,0 +1,33 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.content {
+  margin-top: 20px;
+  display: flex;
+  gap: 30px;
+}
+
+.tickets-section {
+  flex: 2;
+}
+
+.ticket-card {
+  margin-bottom: 15px;
+  padding: 15px;
+}
+
+.form-section {
+  flex: 1.2;
+}
+
+.full {
+  width: 100%;
+  margin-bottom: 15px;
+}

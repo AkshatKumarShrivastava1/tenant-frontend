@@ -1,0 +1,34 @@
+<mat-card class="card">
+
+  <h2>Add New Ticket</h2>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Title</mat-label>
+    <input matInput [(ngModel)]="form.title">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Description</mat-label>
+    <textarea matInput rows="3" [(ngModel)]="form.description"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Customer Name</mat-label>
+    <input matInput [(ngModel)]="form.customer.name">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="form.customer.email">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Phone</mat-label>
+    <input matInput [(ngModel)]="form.customer.phone">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="submit()">
+    Submit
+  </button>
+
+</mat-card>

@@ -1,0 +1,58 @@
+<!-- src/app/pages/ticket-details/ticket-details.html -->
+<div class="container">
+  <mat-card class="ticket-card">
+
+    <mat-card-content>
+      <ng-container *ngIf="loading">
+        <p>Loading ticket... (check console & Network tab)</p>
+      </ng-container>
+
+      <ng-container *ngIf="!loading && errorMsg">
+        <h3>Error</h3>
+        <p>{{ errorMsg }}</p>
+        <div>
+          <button mat-stroked-button (click)="goToDashboard()">Back to Dashboard</button>
+          <button mat-stroked-button (click)="goToLogin()" style="margin-left:8px">Go to Login</button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="!loading && ticket">
+        <h1>Ticket Details</h1>
+
+        <h2>{{ ticket?.title }}</h2>
+        <p><strong>Status:</strong> {{ ticket?.status }}</p>
+        <p><strong>Description:</strong> {{ ticket?.description }}</p>
+
+        <mat-divider></mat-divider>
+
+        <h3>Customer Information</h3>
+        <p><strong>Name:</strong> {{ ticket?.customer_name }}</p>
+        <p><strong>Email:</strong> {{ ticket?.customer_email }}</p>
+        <p><strong>Phone:</strong> {{ ticket?.customer_phone }}</p>
+
+        <mat-divider></mat-divider>
+
+        <h3>Assigned Engineers</h3>
+        <p *ngIf="!ticket?.assignee_names || ticket?.assignee_names.length === 0">
+          No engineers assigned
+        </p>
+        <ul *ngIf="ticket?.assignee_names?.length > 0">
+          <li *ngFor="let a of ticket.assignee_names">{{ a }}</li>
+        </ul>
+
+        <div style="margin-top:16px">
+          <button mat-raised-button color="warn" (click)="deleteTicket()">
+            <mat-icon>delete</mat-icon> Delete Ticket
+          </button>
+
+          <button mat-stroked-button color="primary"
+                  (click)="goToDashboard()"
+                  style="margin-left:8px">
+            <mat-icon>arrow_back</mat-icon> Back to Dashboard
+          </button>
+        </div>
+      </ng-container>
+    </mat-card-content>
+
+  </mat-card>
+</div>
